@@ -80,3 +80,8 @@ export const getSerialNo = async (doctorId, date, slotTime) => {
     .where(and(eq(schedule.doctorId, doctorId), eq(schedule.dayOfWeek, day)));
   return (toMinutes(slotTime) - toMinutes(plan.startTime)) / plan.slotMinutes + 1;
 };
+
+export const findDoctor = async (id) => {
+  const [found] = await db.select().from(doctor).where(eq(doctor.id, id));
+  return found;
+};

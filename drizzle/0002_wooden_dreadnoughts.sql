@@ -1,0 +1,1 @@
+CREATE UNIQUE INDEX "one_in_consultation" ON "appointment" USING btree ("doctor_id","appointment_date") WHERE "appointment"."status" = 'IN_CONSULTATION';

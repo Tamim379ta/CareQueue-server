@@ -7,6 +7,8 @@ import { requireRole } from "./middleware/auth.js";
 import doctorRoutes from "./modules/doctor/doctor.route.js";
 import { errorHandler } from "./middleware/error.js";
 import appointmentRoutes from "./modules/appointment/appointment.route.js";
+import queueRoutes from "./modules/queue/queue.route.js";
+
 
 const app = express();
 
@@ -16,6 +18,8 @@ app.use(express.json());
 app.get("/api/me", requireRole(), (req, res) => res.json(req.user));
 app.use("/api/doctors", doctorRoutes);
 app.use("/api/appointments", appointmentRoutes);
+app.use("/api/queue", queueRoutes);
+
 
 app.use(errorHandler);
 

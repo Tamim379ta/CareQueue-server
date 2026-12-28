@@ -142,6 +142,9 @@ export const appointment = pgTable(
     updatedAt: updatedAt(),
   },
   (t) => [
+    uniqueIndex("one_in_consultation")
+  .on(t.doctorId, t.appointmentDate)
+  .where(sql`${t.status} = 'IN_CONSULTATION'`),
     uniqueIndex("one_active_booking")
       .on(t.doctorId, t.appointmentDate, t.slotTime)
       .where(sql`${t.status} <> 'CANCELLED'`),
