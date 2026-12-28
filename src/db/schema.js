@@ -107,7 +107,7 @@ export const schedule = pgTable(
     endTime: time("end_time").notNull(),
     slotMinutes: integer("slot_minutes").notNull().default(15),
   },
-  (t) => [uniqueIndex("one_schedule_per_day").on(t.doctorId, t.dayOfWeek)]
+  (t) => [uniqueIndex("one_schedule_per_day").on(t.doctorId, t.dayOfWeek)],
 );
 
 export const doctorLeave = pgTable(
@@ -121,7 +121,7 @@ export const doctorLeave = pgTable(
     reason: text("reason"),
     createdAt: createdAt(),
   },
-  (t) => [uniqueIndex("one_leave_per_date").on(t.doctorId, t.leaveDate)]
+  (t) => [uniqueIndex("one_leave_per_date").on(t.doctorId, t.leaveDate)],
 );
 
 export const appointment = pgTable(
@@ -145,13 +145,11 @@ export const appointment = pgTable(
     uniqueIndex("one_active_booking")
       .on(t.doctorId, t.appointmentDate, t.slotTime)
       .where(sql`${t.status} <> 'CANCELLED'`),
-    uniqueIndex("one_serial_per_day").on(
-      t.doctorId,
-      t.appointmentDate,
-      t.serialNo
-    ),
+    uniqueIndex("one_serial_per_day")
+      .on(t.doctorId, t.appointmentDate, t.serialNo)
+      .where(sql`${t.status} <> 'CANCELLED'`),
     index("appointment_patient_idx").on(t.patientId),
-  ]
+  ],
 );
 
 export const notification = pgTable(
@@ -165,7 +163,7 @@ export const notification = pgTable(
     isRead: boolean("is_read").notNull().default(false),
     createdAt: createdAt(),
   },
-  (t) => [index("notification_user_idx").on(t.userId)]
+  (t) => [index("notification_user_idx").on(t.userId)],
 );
 
 export const auditLog = pgTable("audit_log", {

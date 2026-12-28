@@ -1,0 +1,2 @@
+DROP INDEX "one_serial_per_day";--> statement-breakpoint
+CREATE UNIQUE INDEX "one_serial_per_day" ON "appointment" USING btree ("doctor_id","appointment_date","serial_no") WHERE "appointment"."status" <> 'CANCELLED';

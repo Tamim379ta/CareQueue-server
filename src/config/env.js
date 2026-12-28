@@ -6,7 +6,8 @@ dotenv.config({
 })
 const config = {
     port: process.env.PORT,
-    connection_string: process.env.DATABASE_URL_POOLED,
+    databaseUrl: process.env.DATABASE_URL,
+    clientUrl: process.env.CLIENT_URL,
 }
 
 export default config
