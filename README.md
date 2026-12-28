@@ -2,10 +2,9 @@
 
 Appointment booking and live serial queue for a diagnostic center. All data is fictional.
 
-- Live app: ADD_VERCEL_URL
+- Live app: https://carequeue-client.vercel.app
 - API: https://carequeue-server.onrender.com (first request may be slow on the free tier)
-- Client repository: ADD_CLIENT_REPO_URL
-- API documentation: ADD_POSTMAN_LINK
+- Client repository: https://github.com/Tamim379ta/CareQueue-client
 
 ## Features
 
