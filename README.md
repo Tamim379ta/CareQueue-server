@@ -5,6 +5,7 @@ Appointment booking and live serial queue for a diagnostic center. All data is f
 - Live app: https://carequeue-client.vercel.app
 - API: https://carequeue-server.onrender.com (first request may be slow on the free tier)
 - Client repository: https://github.com/Tamim379ta/CareQueue-client
+- API documentation: ./postman_collection.json
 
 ## Features
 
