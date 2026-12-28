@@ -16,7 +16,7 @@ export const createDoctor = async ({ email, specialty, fee }) => {
 
 export const listDoctors = () =>
   db
-    .select({ id: doctor.id, name: user.name, specialty: doctor.specialty, fee: doctor.fee })
+    .select({ id: doctor.id, userId: doctor.userId, name: user.name, specialty: doctor.specialty, fee: doctor.fee })
     .from(doctor)
     .innerJoin(user, eq(doctor.userId, user.id));
 
